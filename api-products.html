@@ -3,7 +3,7 @@ layout: null
 permalink: /products.json
 ---
 [
-{%- assign exported_products = site.products | where_exp: "item", "item.dev_stage != 'concept' and item.is_group != true" -%}
+{%- assign exported_products = site.products | where_exp: "item", "item.dev_stage != 'concept'" | where_exp: "item", "item.is_group != true" -%}
 {%- assign product_date_keys = "" -%}
 {%- for product in exported_products -%}
 {%- capture product_sort_key -%}{% include date_sort_key.html date_value=product.date %}{% endcapture -%}
