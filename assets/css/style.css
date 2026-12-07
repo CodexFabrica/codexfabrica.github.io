@@ -14,6 +14,8 @@
     --tag-text: #57606a;
     --meta-color: #636c76;
     --accent-color: #afb8c1;
+    --subcard-bg: #f8f9fb;
+    --subcard-hover-bg: #ffffff;
 }
 
 .dark-mode {
@@ -32,6 +34,8 @@
     --tag-text: #8b949e;
     --meta-color: #7d8590;
     --accent-color: #484f58;
+    --subcard-bg: #0d1117;
+    --subcard-hover-bg: #1c2128;
 }
 
 /* Reset and Base Styles */
@@ -422,6 +426,7 @@ a:hover {
 .products-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-auto-flow: dense;
     gap: 32px;
     margin-top: 32px;
 }
@@ -737,12 +742,295 @@ a:hover {
     margin-bottom: 0 !important;
 }
 
-.product-card h3,
-.product-card h1 {
+.product-logo img,
+.page-content .product-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background-color: transparent;
+}
+
+.product-badges {
+    margin-top: auto;
+    padding-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.product-badge {
+    background-color: var(--tag-bg);
+    color: var(--tag-text);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    border: 1px solid var(--border-color);
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+}
+
+/* Grouped Product Suite Card */
+.product-card.product-group-card {
+    grid-column: 1 / -1;
+    padding: 24px;
+    border-radius: 12px;
+    transition: none;
+}
+
+.product-card.product-group-card:hover,
+.dark-mode .product-card.product-group-card:hover {
+    transform: none;
+    border-color: var(--border-color);
+    box-shadow: none;
+}
+
+.product-group-header {
+    display: flex;
+    align-items: center;
+}
+
+.product-group-title-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.product-group-title-link:hover {
+    color: var(--text-color);
+}
+
+.product-group-title-link h1,
+.page-content .product-group-title-link h1 {
     margin: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+    font-size: 32px;
+    font-weight: 400;
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.15;
+    color: var(--text-color);
+}
+
+.product-group-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+/* Nested Sub-Product Card (used in both Products Grid & Suite Hub Page) */
+.product-subcard {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 22px;
+    border-radius: 10px;
+    background-color: var(--subcard-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color) !important;
+    text-decoration: none !important;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-subcard:not(.is-disabled):hover {
+    background-color: var(--subcard-hover-bg);
+    border-color: var(--link-color);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -10px rgba(9, 105, 218, 0.24);
+}
+
+.dark-mode .product-subcard:not(.is-disabled):hover {
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.55);
+}
+
+.product-subcard.is-disabled {
+    cursor: default;
+    opacity: 0.85;
+}
+
+.product-subcard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.product-subcard-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.product-subcard-logo {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.product-subcard-logo img,
+.page-content .product-subcard-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background-color: transparent;
+}
+
+.product-subcard-title,
+.page-content .product-subcard-title {
+    margin: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+    font-size: 22px;
+    font-weight: 400;
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-color);
+    line-height: 1.2;
+    transition: color 0.2s ease;
+}
+
+.product-subcard-arrow {
+    display: inline-flex;
+    align-items: center;
+    color: var(--meta-color);
+    opacity: 0.6;
+    transition: transform 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    flex-shrink: 0;
+}
+
+.product-subcard:not(.is-disabled):hover .product-subcard-title {
+    color: var(--link-color);
+}
+
+.product-subcard:not(.is-disabled):hover .product-subcard-arrow {
+    color: var(--link-color);
+    opacity: 1;
+    transform: translateX(4px);
+}
+
+.product-subcard-tagline,
+.page-content .product-subcard-tagline {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--meta-color);
+}
+
+.product-subcard .product-badges {
+    padding-top: 14px;
+}
+
+/* Suite Hub Page: Products Showcase */
+.suite-products-section {
+    margin: 0 auto 12px;
+}
+
+.suite-products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+}
+
+.suite-product-card {
+    padding: 24px 26px;
+    background-color: var(--card-bg);
+}
+
+.suite-product-card .product-subcard-title {
+    font-size: 26px;
+}
+
+.suite-product-card .product-subcard-logo {
+    width: 32px;
+    height: 32px;
+}
+
+.suite-product-card .product-subcard-tagline {
+    font-size: 17px;
+}
+
+/* Sub-Product Page: Minimal Suite Breadcrumb & Switcher */
+.product-suite-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.suite-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--meta-color);
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.suite-back-link:hover {
+    color: var(--text-color);
+    background-color: var(--item-hover);
+}
+
+.suite-nav-divider {
+    width: 1px;
+    height: 18px;
+    background-color: var(--border-color);
+}
+
+.suite-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background-color: var(--tag-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+}
+
+.suite-switcher-pill {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--meta-color);
+    padding: 5px 14px;
+    border-radius: 999px;
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.suite-switcher-pill:hover {
+    color: var(--text-color);
+}
+
+.suite-switcher-pill.active {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.dark-mode .suite-switcher-pill.active {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.product-card h3,
+.product-card h1,
+.page-content .product-card h1 {
+    margin: 0;
+    padding-bottom: 0;
+    border-bottom: none;
     font-size: 34px;
     font-weight: 400;
     font-family: 'Roboto', sans-serif;
+    line-height: 1.2;
 }
 
 .product-quick-links {
@@ -1049,6 +1337,29 @@ a:hover {
     background-color: var(--bg-color);
 }
 
+.page-content table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: 16px;
+}
+
+.page-content th,
+.page-content td {
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.page-content th {
+    font-weight: 600;
+    background-color: var(--code-bg);
+}
+
+.page-content tr:nth-child(2n) td {
+    background-color: var(--subcard-bg);
+}
+
 .highlight .c {
     color: #8b949e;
     font-style: italic;
@@ -1150,6 +1461,37 @@ a:hover {
         left: auto;
         right: 0;
         /* Align right on mobile? or keep left */
+    }
+
+    .page-header h1 {
+        font-size: 52px;
+    }
+
+    .page-content-wrapper {
+        padding: 24px 0;
+    }
+
+    .product-card.product-group-card {
+        padding: 22px;
+    }
+
+    .product-group-header {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .product-group-items,
+    .suite-products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .suite-nav-divider {
+        display: none;
+    }
+
+    .page-content table {
+        display: block;
+        overflow-x: auto;
     }
 }
 

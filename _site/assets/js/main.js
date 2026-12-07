@@ -254,9 +254,35 @@ function isInstaller(filename) {
         (filename.toLowerCase().includes('setup') && !filename.toLowerCase().includes('source'));
 }
 
+function parseFilterList(attrValue) {
+    if (!attrValue) return [];
+    return attrValue
+        .split(',')
+        .map(term => term.trim().toLowerCase())
+        .filter(Boolean);
+}
+
+function matchesDesktopInstaller(filename, includeTerms, excludeTerms) {
+    if (!isInstaller(filename)) return false;
+    const lower = filename.toLowerCase();
+
+    if (excludeTerms.length > 0 && excludeTerms.some(term => lower.includes(term))) {
+        return false;
+    }
+
+    if (includeTerms.length > 0) {
+        return includeTerms.some(term => lower.includes(term));
+    }
+
+    return true;
+}
+
 async function fetchDesktopReleases(repo, container) {
     try {
-        const response = await fetch(`https://api.github.com/repos/${repo}/releases`);
+        const includeTerms = parseFilterList(container.getAttribute('data-installer-match'));
+        const excludeTerms = parseFilterList(container.getAttribute('data-installer-exclude'));
+
+        const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=50`);
         if (!response.ok) {
             container.style.display = 'none';
             return;
@@ -264,18 +290,23 @@ async function fetchDesktopReleases(repo, container) {
 
         const releases = await response.json();
 
-        // Filter releases that have installer assets
-        const installerReleases = releases.filter(release => {
-            return release.assets && release.assets.some(asset => isInstaller(asset.name));
-        });
+        // Filter releases that have a matching installer asset for this product
+        const installerReleases = releases
+            .map(release => {
+                const asset = (release.assets || []).find(a =>
+                    matchesDesktopInstaller(a.name, includeTerms, excludeTerms)
+                );
+                return asset ? { release, asset } : null;
+            })
+            .filter(Boolean);
 
         if (installerReleases.length === 0) {
             container.style.display = 'none';
             return;
         }
 
-        const latest = installerReleases[0];
-        const latestAsset = latest.assets.find(asset => isInstaller(asset.name));
+        const latest = installerReleases[0].release;
+        const latestAsset = installerReleases[0].asset;
 
         // Show the container
         container.style.display = 'flex';
@@ -284,17 +315,12 @@ async function fetchDesktopReleases(repo, container) {
         const mainBtn = container.querySelector('.desktop-download-btn-main');
         if (mainBtn) {
             mainBtn.href = latestAsset.browser_download_url;
+            mainBtn.title = latestAsset.name;
             mainBtn.classList.remove('loading-state');
 
             // Update text content safely
             const textSpan = mainBtn.querySelector('.btn-text');
             if (textSpan) {
-                // Keep the icon, update text
-                // We modify childNodes to avoid overwriting the badge element if it exists inside, 
-                // but in our HTML structure, badge is inside .btn-text.
-                // HTML: <span class="btn-text">Desktop Download<small class="version-badge"></small></span>
-
-                // Update badge
                 const badge = textSpan.querySelector('.version-badge');
                 if (badge) {
                     badge.textContent = ` ${latest.tag_name}`;
@@ -330,15 +356,13 @@ async function fetchDesktopReleases(repo, container) {
             // Populate previous versions list
             const list = container.querySelector('.installers-list');
             if (list) {
-                previousReleases.forEach(release => {
-                    const asset = release.assets.find(a => isInstaller(a.name));
-                    if (!asset) return;
-
+                previousReleases.forEach(({ release, asset }) => {
                     const date = new Date(release.published_at);
                     const dateStr = date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 
                     const link = document.createElement('a');
                     link.href = asset.browser_download_url;
+                    link.title = asset.name;
                     link.className = 'release-item';
                     link.innerHTML = `
                         <span class="release-version">${release.tag_name}</span>

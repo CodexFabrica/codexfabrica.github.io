@@ -1,13 +1,27 @@
 [{
-"title": "Feder",
-"url": "http://localhost:4000/products/feder/",
-"description": "A local alternative to Overleaf for your privacy",
-"tagline": "Serverless, Open-source and Markdown-based Workspace for Writing",
-"product_logo": "http://localhost:4000/assets/images/feder.svg"
+"title": "Amp3",
+"url": "https://codexfabrica.github.io/products/amp3/",
+"description": "An ultra-lightweight native Windows MP3 player (~4MB RAM, ~0% CPU)",
+"tagline": "Ultra-lightweight native MP3 player — ~4MB RAM, ~0% CPU, zero dependencies",
+"product_logo": "https://codexfabrica.github.io/assets/images/amp3.png"
+},{
+"title": "Feder Docs",
+"url": "https://codexfabrica.github.io/products/feder-docs/",
+"description": "A local-first Markdown writing workspace for papers, math, and citations",
+"tagline": "Local-first Markdown writing workspace for papers, LaTeX math, BibTeX citations, and structured review",
+"product_logo": "https://codexfabrica.github.io/assets/images/feder-docs.svg",
+"group": "feder"
+},{
+"title": "Feder Notes",
+"url": "https://codexfabrica.github.io/products/feder-notes/",
+"description": "Lightweight PDF reader, annotator, and editor for research papers and books",
+"tagline": "Lightweight PDF reader, annotator, and note-taker with expandable margins, LaTeX math, and Acrobat sync",
+"product_logo": "https://codexfabrica.github.io/assets/images/feder-notes.svg",
+"group": "feder"
 },{
 "title": "SyncGIGT",
-"url": "http://localhost:4000/products/SyncGithubToGoogle/",
+"url": "https://codexfabrica.github.io/products/SyncGithubToGoogle/",
 "description": "Sync your Github Issues in Google Tasks",
 "tagline": "Sync your Github Issues in Google Tasks with AI",
-"product_logo": "http://localhost:4000/assets/images/syncgigt.svg"
+"product_logo": "https://codexfabrica.github.io/assets/images/syncgigt.svg"
 }]

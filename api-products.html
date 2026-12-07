@@ -3,8 +3,9 @@ layout: null
 permalink: /products.json
 ---
 [
+{%- assign exported_products = site.products | where_exp: "item", "item.dev_stage != 'concept' and item.is_group != true" -%}
 {%- assign product_date_keys = "" -%}
-{%- for product in site.products -%}
+{%- for product in exported_products -%}
 {%- capture product_sort_key -%}{% include date_sort_key.html date_value=product.date %}{% endcapture -%}
 {%- assign product_sort_key = product_sort_key | strip -%}
 {%- if product_sort_key != "" -%}
@@ -15,7 +16,7 @@ permalink: /products.json
 {%- assign first_item = true -%}
 {%- for sort_key in sorted_product_date_keys -%}
 {%- if sort_key != "" -%}
-{%- for product in site.products -%}
+{%- for product in exported_products -%}
 {%- capture current_product_key -%}{% include date_sort_key.html date_value=product.date %}{% endcapture -%}
 {%- assign current_product_key = current_product_key | strip -%}
 {%- if current_product_key == sort_key -%}
@@ -25,14 +26,15 @@ permalink: /products.json
 "url": "{{ site.url }}{{ site.baseurl }}{{ product.url }}",
 "description": {{ product.description | jsonify }},
 "tagline": {{ product.tagline | jsonify }},
-"product_logo": "{{ site.url }}{{ site.baseurl }}{{ product.product_logo }}"
+"product_logo": "{{ site.url }}{{ site.baseurl }}{{ product.product_logo }}"{% if product.parent_group %},
+"group": {{ product.parent_group | jsonify }}{% endif %}
 }
 {%- assign first_item = false -%}
 {%- endif -%}
 {%- endfor -%}
 {%- endif -%}
 {%- endfor -%}
-{%- for product in site.products -%}
+{%- for product in exported_products -%}
 {%- capture current_product_key -%}{% include date_sort_key.html date_value=product.date %}{% endcapture -%}
 {%- assign current_product_key = current_product_key | strip -%}
 {%- if current_product_key == "" -%}
@@ -42,7 +44,8 @@ permalink: /products.json
 "url": "{{ site.url }}{{ site.baseurl }}{{ product.url }}",
 "description": {{ product.description | jsonify }},
 "tagline": {{ product.tagline | jsonify }},
-"product_logo": "{{ site.url }}{{ site.baseurl }}{{ product.product_logo }}"
+"product_logo": "{{ site.url }}{{ site.baseurl }}{{ product.product_logo }}"{% if product.parent_group %},
+"group": {{ product.parent_group | jsonify }}{% endif %}
 }
 {%- assign first_item = false -%}
 {%- endif -%}

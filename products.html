@@ -32,7 +32,7 @@ description: ""
 </div>
 
 <div class="products-grid">
-    {% assign filtered_products = site.products | where_exp: "item", "item.dev_stage != 'concept'" %}
+    {% assign filtered_products = site.products | where_exp: "item", "item.dev_stage != 'concept' and item.parent_group == nil" %}
     {% assign product_date_keys = "" %}
     {% for product in filtered_products %}
     {% capture product_sort_key %}{% include date_sort_key.html date_value=product.date %}{% endcapture %}

@@ -3,6 +3,34 @@ layout: default
 ---
 <div class="container">
     <article class="page">
+        {% if page.parent_group %}
+        {% assign suite_parent = site.products | where: "group_id", page.parent_group | first %}
+        {% assign suite_siblings = site.products | where: "parent_group", page.parent_group | where_exp: "item", "item.dev_stage != 'concept'" | sort: "group_order" %}
+        <nav class="product-suite-nav" aria-label="Product suite navigation">
+            {% if suite_parent %}
+            <a href="{{ suite_parent.url | relative_url }}" class="suite-back-link">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                {{ suite_parent.title }}
+            </a>
+            {% endif %}
+            {% if suite_siblings.size > 1 %}
+            <span class="suite-nav-divider" aria-hidden="true"></span>
+            <div class="suite-switcher">
+                {% for sibling in suite_siblings %}
+                <a href="{{ sibling.url | relative_url }}"
+                    class="suite-switcher-pill{% if sibling.url == page.url %} active{% endif %}">
+                    {{ sibling.title }}
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </nav>
+        {% endif %}
+
         <header class="page-header">
             <h1>{{ page.title }}</h1>
             {% if page.description %}
@@ -10,7 +38,7 @@ layout: default
             {% endif %}
         </header>
 
-        {% if page.repository and page.repo_public %}
+        {% if page.repository and page.repo_public and page.is_group != true %}
         <div class="header-actions">
             <!-- Github Link -->
             <a href="https://github.com/{{ page.repository }}" class="action-btn" target="_blank">
@@ -54,7 +82,10 @@ layout: default
             </div>
 
             <!-- Desktop Download Dropdown -->
-            <div class="desktop-download-dropdown" data-repo="{{ page.repository }}" style="display: none;">
+            <div class="desktop-download-dropdown" data-repo="{{ page.repository }}"
+                {% if page.desktop_installer_match %}data-installer-match="{{ page.desktop_installer_match }}"{% endif %}
+                {% if page.desktop_installer_exclude %}data-installer-exclude="{{ page.desktop_installer_exclude }}"{% endif %}
+                style="display: none;">
                 <div class="desktop-download-group">
                     <a href="#" class="desktop-download-btn-main" target="_blank">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
@@ -130,6 +161,61 @@ layout: default
             {% endif %}
             {% endfor %}
         </div>
+        {% endif %}
+
+        {% if page.is_group and page.group_id %}
+        {% assign page_group_children = site.products | where: "parent_group", page.group_id | where_exp: "item", "item.dev_stage != 'concept'" | sort: "group_order" %}
+        {% if page_group_children.size > 0 %}
+        <section class="suite-products-section" aria-label="Products in {{ page.title }}">
+            <div class="suite-products-grid">
+                {% for child in page_group_children %}
+                {% if child.dev_stage != 'in-dev' %}
+                <a href="{{ child.url | relative_url }}" class="product-subcard suite-product-card">
+                {% else %}
+                <div class="product-subcard suite-product-card is-disabled">
+                {% endif %}
+                    <div class="product-subcard-header">
+                        <div class="product-subcard-identity">
+                            {% if child.product_logo %}
+                            <div class="product-subcard-logo">
+                                <img src="{{ child.product_logo | relative_url }}?v={{ site.time | date: '%s' }}" alt="{{ child.title }} Logo">
+                            </div>
+                            {% endif %}
+                            <h2 class="product-subcard-title">{{ child.title }}</h2>
+                        </div>
+                        {% if child.dev_stage != 'in-dev' %}
+                        <span class="product-subcard-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </span>
+                        {% endif %}
+                    </div>
+                    {% if child.tagline %}
+                    <p class="product-subcard-tagline">{{ child.tagline }}</p>
+                    {% endif %}
+                    <div class="product-badges">
+                        {% if child.dev_stage %}
+                        <span class="product-badge">{{ child.dev_stage }}</span>
+                        {% endif %}
+                        {% if child.distribution %}
+                        <span class="product-badge">{{ child.distribution }}</span>
+                        {% endif %}
+                        {% if child.product_type %}
+                        <span class="product-badge">{{ child.product_type }}</span>
+                        {% endif %}
+                    </div>
+                {% if child.dev_stage != 'in-dev' %}
+                </a>
+                {% else %}
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
         {% endif %}
 
         <div class="page-content-wrapper">

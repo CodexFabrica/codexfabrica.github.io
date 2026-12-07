@@ -10,7 +10,7 @@
 **Website**: https://codexfabrica.github.io  
 **Organizational Affiliation**: Division of Everything Engineering  
 **GitHub Organization**: https://github.com/CodexFabrica  
-**Last Updated**: 2026-01-20  
+**Last Updated**: 2026-12-06  
 
 ### Mission Statement
 
@@ -30,33 +30,42 @@ CodexFabrica is a research, development, and innovation hub dedicated to constru
 
 ## Product Portfolio
 
-### 1. Feder
+### 1. Amp3
 
-**Status**: Beta Release  
-**Distribution Model**: Freeware  
-**Product Type**: Web Application  
-**Repository**: https://github.com/CodexFabrica/Feder  
-**Documentation**: https://codexfabrica.github.io/products/feder/
+**Status**: Stable Release  
+**Distribution Model**: Open Source  
+**Product Type**: Desktop Application (Windows)  
+**Repository**: https://github.com/aleaicv/Amp3  
+**Documentation**: https://codexfabrica.github.io/products/amp3/
 
 #### Description
-Feder represents an open-source, Markdown-centric workspace architected specifically for writers, researchers, and technical documentation specialists. It functions as a serverless, privacy-respecting alternative to established platforms such as Overleaf, eschewing the inherent complexity of LaTeX typesetting systems in favor of a streamlined Markdown paradigm.
+Amp3 is an ultra-lightweight native Windows desktop MP3 player written in pure C11 and Win32 GDI with zero third-party dependencies. Users simply select a folder and its subfolders act as playlists, with a footprint of ~4 MB RAM and ~0% CPU (~102.5 KB standalone executable).
 
 #### Key Characteristics
-- **Markdown-First Methodology**: Leverages clean, human-readable Markdown syntax as the primary content authoring format
-- **Real-Time Preview Rendering**: Provides instantaneous visual feedback through live document preview functionality
-- **Version Control Integration**: Maintains compatibility with Git-based workflows through plain-text file architecture
-- **Minimal Configuration Requirements**: Enables rapid deployment with minimal setup prerequisites
-- **Open Source Licensing**: Freely available for use, modification, and community contribution
+- **Subfolder Playlists**: Inline expandable folder tree with per-folder playback and recursive root playback
+- **Ultra-Lightweight Footprint**: ~3.6 MB idle RAM, ~5.6 MB active playback, `0.00%` idle CPU
+- **Minimalistic Interface**: Integrated title bar, interactive blue seek bar, zero-CPU volume slider, White/Dark themes, and A-Z / Date sorting
+- **Configurable Edition (`Amp3_settings.exe`)**: Optional build allowing individual UI and scanning features to be toggled on or off
 
-#### Target Audience
-Academic researchers, technical writers, documentation specialists, creative content authors, and professionals seeking alternatives to complex typesetting environments.
+---
 
-#### Technical Prerequisites
-- Node.js (version 16 or higher)
-- npm package manager
-- Git version control system
+### 2. Feder Suite (Feder Docs & Feder Notes)
 
-### 2. SyncGIGT (Sync GitHub Issues to Google Tasks)
+**Status**: Beta Release  
+**Distribution Model**: Open Source  
+**Product Type**: Local-First Suite (Desktop & Web Applications)  
+**Repository**: https://github.com/aleaicv/Feder  
+**Suite Hub**: https://codexfabrica.github.io/products/feder/
+
+#### 2a. Feder Docs
+**Documentation**: https://codexfabrica.github.io/products/feder-docs/  
+A lightweight, local-first Markdown writing workspace for researchers, engineers, journalists, scholars, and writers. Serves as a privacy-respecting local alternative to Overleaf with 5 writing modes, split live preview, KaTeX math, BibTeX citations, visual knowledge graphs, optional BYOK/local Ollama AI assistance, and PDF/LaTeX exports.
+
+#### 2b. Feder Notes
+**Documentation**: https://codexfabrica.github.io/products/feder-notes/  
+A fast, low-memory desktop PDF reader, annotator, and note-taking workbench for research papers, textbooks, and technical documents. Features a virtualized LRU renderer, `.fnotes.json` canonical scene graph, expandable 4-sided margins, LaTeX math boxes, lossless ISO 32000-1 PDF compilation with bidirectional Adobe Acrobat sync, and direct Markdown export to Feder Docs.
+
+### 3. SyncGIGT (Sync GitHub Issues to Google Tasks)
 
 **Status**: Stable Release  
 **Distribution Model**: Open Source  
@@ -238,7 +247,8 @@ The organization maintains an active development roadmap with ongoing product en
 ## Appendix: Quick Reference
 
 ### Product Quick Links
-- Feder: https://github.com/CodexFabrica/Feder
+- Amp3: https://github.com/aleaicv/Amp3
+- Feder (Feder Docs & Feder Notes): https://github.com/aleaicv/Feder
 - SyncGIGT: https://github.com/CodexFabrica/SyncGIGT
 
 ### Documentation Quick Links

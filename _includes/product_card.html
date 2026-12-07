@@ -1,3 +1,68 @@
+{% assign group_children = "" | split: "" %}
+{% if product.is_group and product.group_id %}
+{% assign group_children = site.products | where: "parent_group", product.group_id | where_exp: "item", "item.dev_stage != 'concept'" | sort: "group_order" %}
+{% endif %}
+
+{% if product.is_group and group_children.size > 0 %}
+<div class="product-card product-group-card">
+    <div class="product-group-header">
+        <a href="{{ product.url | relative_url }}" class="product-group-title-link">
+            <div class="product-logo">
+                <img src="{{ product.product_logo | relative_url }}?v={{ site.time | date: '%s' }}" alt="{{ product.title }} Logo">
+            </div>
+            <h1>{{ product.title }}</h1>
+        </a>
+    </div>
+
+    <div class="product-group-items">
+        {% for child in group_children %}
+        {% if child.dev_stage != 'in-dev' %}
+        <a href="{{ child.url | relative_url }}" class="product-subcard">
+        {% else %}
+        <div class="product-subcard is-disabled">
+        {% endif %}
+            <div class="product-subcard-header">
+                <div class="product-subcard-identity">
+                    {% if child.product_logo %}
+                    <div class="product-subcard-logo">
+                        <img src="{{ child.product_logo | relative_url }}?v={{ site.time | date: '%s' }}" alt="{{ child.title }} Logo">
+                    </div>
+                    {% endif %}
+                    <h2 class="product-subcard-title">{{ child.title }}</h2>
+                </div>
+                {% if child.dev_stage != 'in-dev' %}
+                <span class="product-subcard-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </span>
+                {% endif %}
+            </div>
+            {% if child.tagline %}
+            <p class="product-subcard-tagline">{{ child.tagline }}</p>
+            {% endif %}
+            <div class="product-badges">
+                {% if child.dev_stage %}
+                <span class="product-badge">{{ child.dev_stage }}</span>
+                {% endif %}
+                {% if child.distribution %}
+                <span class="product-badge">{{ child.distribution }}</span>
+                {% endif %}
+                {% if child.product_type %}
+                <span class="product-badge">{{ child.product_type }}</span>
+                {% endif %}
+            </div>
+        {% if child.dev_stage != 'in-dev' %}
+        </a>
+        {% else %}
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% else %}
 <div class="product-card" {% if product.repository %}data-repo="{{ product.repository }}" {% endif %}>
     <!-- Main Link Overlay -->
     {% if product.dev_stage != 'in-dev' %}
@@ -40,33 +105,23 @@
 
     <div class="product-card-header">
         <div class="product-logo">
-            <img src="{{ product.product_logo | relative_url }}" alt="{{ product.title }} Logo"
-                style="width: 100%; height: 100%;">
+            <img src="{{ product.product_logo | relative_url }}?v={{ site.time | date: '%s' }}" alt="{{ product.title }} Logo">
         </div>
-        <h1 style="margin: 0; font-size: 34px; font-weight: 400; font-family: 'Roboto', sans-serif;">{{ product.title }}
-        </h1>
+        <h1>{{ product.title }}</h1>
     </div>
     <p class="product-tagline" style="font-size: 21px;">{{ product.tagline }}</p>
 
     <!-- Footer Badges -->
-    <div class="product-badges" style="margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
+    <div class="product-badges">
         {% if product.dev_stage %}
-        <span
-            style="background-color: var(--tag-bg); color: var(--tag-text); padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; border: 1px solid var(--border-color); letter-spacing: 0.5px;">
-            {{ product.dev_stage }}
-        </span>
+        <span class="product-badge">{{ product.dev_stage }}</span>
         {% endif %}
         {% if product.distribution %}
-        <span
-            style="background-color: var(--tag-bg); color: var(--tag-text); padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; border: 1px solid var(--border-color); letter-spacing: 0.5px;">
-            {{ product.distribution }}
-        </span>
+        <span class="product-badge">{{ product.distribution }}</span>
         {% endif %}
         {% if product.product_type %}
-        <span
-            style="background-color: var(--tag-bg); color: var(--tag-text); padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; border: 1px solid var(--border-color); letter-spacing: 0.5px;">
-            {{ product.product_type }}
-        </span>
+        <span class="product-badge">{{ product.product_type }}</span>
         {% endif %}
     </div>
 </div>
+{% endif %}

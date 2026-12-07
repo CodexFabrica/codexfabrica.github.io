@@ -12,10 +12,16 @@ This guide defines the available frontmatter options for product Markdown files 
 | `date` | String | Publication date in `DD-MM-YYYY` format used for sorting lists. |
 | `tagline` | String | A short, catchy phrase displayed on the product card. |
 | `product_logo` | Path | Path to the logo image (e.g., `/assets/images/logo.svg`). |
-| `repository` | String | GitHub repository identifier (e.g., `CodexFabrica/Feder`). |
+| `repository` | String | GitHub repository identifier (e.g., `aleaicv/Feder`). |
 | `tags` | Array | List of topic tags (e.g., `[markdown, writing]`). |
 | `published` | Boolean | `true` to build the page, `false` to hide it completely. |
 | `repo_public` | Boolean | `true` if the GitHub repo is public (usually updated automatically by scripts). |
+| `is_group` | Boolean | Optional. Set `true` on a parent product suite page to group multiple sub-products under one big name. |
+| `group_id` | String | Optional. Unique identifier for a product group (e.g., `feder`), matched by children's `parent_group`. |
+| `parent_group` | String | Optional. Links a sub-product to its parent group's `group_id` (e.g., `feder`). |
+| `group_order` | Number | Optional. Controls the display order of child products inside a product group (`1`, `2`, ...). |
+| `desktop_installer_match` | String | Optional. Comma-separated case-insensitive substrings to filter desktop installer assets on a shared GitHub repo (e.g., `doc` or `notes`). |
+| `desktop_installer_exclude` | String | Optional. Comma-separated case-insensitive substrings to exclude from desktop installer assets (e.g., `notes` or `doc`). |
 
 ---
 
@@ -60,6 +66,8 @@ This guide defines the available frontmatter options for product Markdown files 
 ## 3. `product_type` (Nature of the Product)
 *Describes what the item actually is.*
 
+* **`suite`**: Grouped product suite containing multiple sub-products.
+* **`desktop & web`**: Available as both a local web app and desktop app.
 * **`webapp`**: Web application (SaaS).
 * **`desktop-app`**: Installable software (.exe, .dmg).
 * **`library`**: Code package for developers (Python package, npm module).
@@ -69,22 +77,35 @@ This guide defines the available frontmatter options for product Markdown files 
 
 ---
 
+## 4. Product Groups (Suites)
+
+To group two or more products under one "big name" (for example, **Feder Docs** and **Feder Notes** under **Feder**):
+
+1. Create a parent product file (e.g., `_products/feder.md`) with `is_group: true` and `group_id: "feder"`.
+2. Create each child product file (e.g., `_products/feder-docs.md`, `_products/feder-notes.md`) with `parent_group: "feder"` and `group_order: 1`, `2`, etc.
+
+The Products grid, Homepage, suite hub page, and sub-product suite navigation switcher will automatically render them as a grouped suite.
+
+---
+
 ## Example Frontmatter
 
 ```yaml
 ---
 layout: page
 title: "Feder"
-dev_stage: "in-dev"
+is_group: true
+group_id: "feder"
+dev_stage: "beta"
 distribution: "open-source"
-product_type: "webapp"
-description: "A local alternative to Overleaf for your privacy"
-date: 10-02-2026
-tagline: "Serverless, Open-source and Markdown-based Workspace for Writing"
+product_type: "suite"
+description: "A lightweight, local-first, open-source suite for writing documents and annotating PDFs"
+date: 04-12-2026
+tagline: "Lightweight, local-first, open-source suite for writing documents and annotating PDFs"
 product_logo: "/assets/images/feder.svg"
-repository: "CodexFabrica/Feder"
-tags: [markdown, writing, open-source]
+repository: "aleaicv/Feder"
+tags: [markdown, pdf, writing, notes, local-first, open-source]
 published: true
-repo_public: false
+repo_public: true
 ---
 ```
